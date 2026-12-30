@@ -1,0 +1,304 @@
+{
+  "plan": {
+    "version": 4,
+    "title": "Financial Access Platform",
+    "icon": "leaf",
+    "lane": "internal-tools",
+    "kind": "approval-workflow",
+    "entities": [
+      {
+        "name": "pathways",
+        "singular": "Pathway",
+        "plural": "Pathways",
+        "fields": [
+          {
+            "name": "name",
+            "type": "text",
+            "label": "Name",
+            "required": true
+          },
+          {
+            "name": "jurisdiction",
+            "type": "text",
+            "label": "Jurisdiction"
+          },
+          {
+            "name": "method",
+            "type": "select",
+            "label": "Method",
+            "options": [
+              "deposit",
+              "collection",
+              "transfer",
+              "other"
+            ]
+          },
+          {
+            "name": "typical_time",
+            "type": "text",
+            "label": "Typical Time"
+          },
+          {
+            "name": "notes",
+            "type": "longtext",
+            "label": "Notes"
+          }
+        ]
+      },
+      {
+        "name": "cases",
+        "singular": "Case",
+        "plural": "Cases",
+        "fields": [
+          {
+            "name": "customer_name",
+            "type": "text",
+            "label": "Customer Name",
+            "required": true
+          },
+          {
+            "name": "customer_email",
+            "type": "email",
+            "label": "Customer Email"
+          },
+          {
+            "name": "country",
+            "type": "text",
+            "label": "Country"
+          },
+          {
+            "name": "opened_on",
+            "type": "date",
+            "label": "Opened On"
+          },
+          {
+            "name": "pathway_id",
+            "type": "ref",
+            "label": "Chosen Pathway",
+            "to": "pathways"
+          },
+          {
+            "name": "notes",
+            "type": "longtext",
+            "label": "Notes"
+          },
+          {
+            "name": "status",
+            "type": "select",
+            "label": "Status",
+            "options": [
+              "received",
+              "in_review",
+              "pathway_chosen",
+              "submitted",
+              "funds_accessed",
+              "stopped"
+            ],
+            "workflow": true
+          },
+          {
+            "name": "legal_eligibility",
+            "type": "select",
+            "label": "Legal eligibility",
+            "options": [
+              "needs_review",
+              "eligible",
+              "restricted"
+            ],
+            "optionLabels": {
+              "needs_review": "Needs review"
+            }
+          }
+        ]
+      },
+      {
+        "name": "instruments",
+        "singular": "Instrument",
+        "plural": "Instruments",
+        "fields": [
+          {
+            "name": "name",
+            "type": "text",
+            "label": "Name",
+            "required": true
+          },
+          {
+            "name": "case_id",
+            "type": "ref",
+            "label": "Case",
+            "to": "cases",
+            "required": true
+          },
+          {
+            "name": "type",
+            "type": "select",
+            "label": "Type",
+            "options": [
+              "check",
+              "money_order",
+              "bank_draft",
+              "other"
+            ]
+          },
+          {
+            "name": "amount",
+            "type": "money",
+            "label": "Amount",
+            "min": 0
+          },
+          {
+            "name": "issuer",
+            "type": "text",
+            "label": "Issuer"
+          },
+          {
+            "name": "issue_date",
+            "type": "date",
+            "label": "Issue Date"
+          },
+          {
+            "name": "image",
+            "type": "image",
+            "label": "Image",
+            "access": "private"
+          },
+          {
+            "name": "currency",
+            "type": "select",
+            "label": "Currency",
+            "options": [
+              "usd",
+              "cad",
+              "mxn"
+            ],
+            "optionLabels": {
+              "usd": "USD",
+              "cad": "CAD",
+              "mxn": "MXN"
+            }
+          }
+        ]
+      },
+      {
+        "name": "compliance_checks",
+        "singular": "Compliance Check",
+        "plural": "Compliance Checks",
+        "fields": [
+          {
+            "name": "name",
+            "type": "text",
+            "label": "Name",
+            "required": true
+          },
+          {
+            "name": "case_id",
+            "type": "ref",
+            "label": "Case",
+            "to": "cases",
+            "required": true
+          },
+          {
+            "name": "result",
+            "type": "select",
+            "label": "Result",
+            "options": [
+              "pending",
+              "clear",
+              "flagged"
+            ],
+            "workflow": true
+          },
+          {
+            "name": "checked_on",
+            "type": "date",
+            "label": "Checked On"
+          },
+          {
+            "name": "details",
+            "type": "longtext",
+            "label": "Details"
+          }
+        ]
+      }
+    ],
+    "later": [],
+    "screens": [
+      {
+        "name": "Cases",
+        "purpose": "Every case grouped by status as a calm list, cases with flagged checks shown first as a soft amber note; open a case or add a new one. Fixes: early warnings about problem checks getting lost.",
+        "entity": "cases"
+      },
+      {
+        "name": "Case",
+        "purpose": "One calm page for the case opened from the list: its customer details, instrument with image and amount, chosen pathway, compliance checks (flagged ones as an amber note at the top) and status; edit all of it and add instruments or checks here.",
+        "entity": "cases"
+      },
+      {
+        "name": "Pathways",
+        "purpose": "The pathways you keep, grouped by jurisdiction with their method and typical time; add and edit them.",
+        "entity": "pathways"
+      },
+      {
+        "name": "Compliance",
+        "purpose": "Every flagged or pending compliance check across all cases, flagged first, each naming its case; open one to update its result. Fixes: early warning signs hidden inside single cases.",
+        "entity": "compliance_checks"
+      }
+    ],
+    "tablePrefix": "app"
+  },
+  "brief": "Design and implement a production-oriented, globally scalable financial-access orchestration platform. Not a single-customer check-cashing solution, but a reusable infrastructure platform helping individuals, businesses, and authorized organizations identify and execute legitimate pathways for collecting, clearing, transferring, and accessing funds from financial instruments across international jurisdictions.\n\n<!-- staged-interview -->\n\nAbout them:\n- Who uses it: People I run it for, mostly not me (Me now, public later)\n- How it would ideally go: Customer uploads check, we get the funds to them\n- A win looks like: Small caps and early warning systems — solved (our guess)\n\nProblem:\n- Small caps and early warning systems\n\nBoundary: records and tracking only. It does not collect, clear or transfer funds and does not connect to banks or financial systems.\n\nLook: Calm and unhurried — quiet screens that stay out of the way. How it looks: soft sage and white, rounded friendly type, a gentle mood\nAxes: energy calm, temperature warm-leaning neutral (soft green), polish refined but plain, density airy, era modern with a classic page.\n\nObject: a quiet ledger left open on a desk, one page per case. It sets the feel only: paper-like calm, wide margins, one thing at a time. No ruled columns or drawn book edges.\n\n\n\n\n\nColors: The page is white with a faint sage cast. Case pages are pure white cards with hairline sage edges. Text is deep green-charcoal, with muted sage-grey for secondary lines. The deeper green appears only on the main button, links and the selected item. Flagged checks get the amber note (--app-note-amber with its ink) at the top of the case page, and nowhere else. No red, no black, no saturated colors, no gradients.\n\nType: Nunito for headings and text. Headings are 26px semibold in sentence case. Body is 17px regular with generous line height. Labels are 14px medium, never all-caps. Amounts and dates use tabular figures so they line up.\n\nLayout, corners and motion: One column, about 640px wide, with large gaps. The first screen shows a short list of cases, each a roomy row with name, check amount and a plain status word. Tapping one opens its page. The page leads with the amber note if anything is flagged, written out in full as it happens, never behind a Check button. Below it come the check details, then a short plain timeline of what has been recorded. Add and edit sit one tap away. Corners are 16px on cards, with pill buttons and fields with 12px corners. There are no shadows, only hairline edges and space. Buttons are solid green with white text and a slightly darker press. Toggles are large and soft. Motion is a 200ms fade and a gentle lift. Nothing bounces, pulses or flashes.\n\nMoment of use: A person at a desk or on a phone, going through cases one by one, often reading for someone else. This needs large tap targets, steady contrast and nothing that hurries them.\n\nVoice: Warm, short and honest that this app only keeps records. Headings read like \"Maria's case\" or \"Needs a second look\". An empty list says \"No cases yet. Add the first check you're keeping track of.\" Buttons: \"Add a check\", \"Save note\", \"Mark as reviewed\". Never \"send\", \"cash out\" or \"clear\". The app does not move money, and its words must not suggest it does.\n\nSignature detail: The amber note sits at the top of a case page like a slip of paper tucked into the ledger. It has a soft corner and a one-line reason, and it can be dismissed once it has been handled.\n\nAvoid: A bank dashboard, dense tables, charts, red alerts, badges, countdowns, fintech gloss, stock photos of money, and cold blues. Also avoid any wording or control that implies funds are collected, cleared or transferred.",
+  "confirmedPlan": "Financial Access Platform, a calm tracker that follows each customer's check from upload to funds accessed, with its pathway and compliance checks.\n\nCases: Customer name — text; Customer email — an email; Country — text; Opened on — a date; Notes — long text; Status — pick-list: Received, In review, Pathway chosen, Submitted, Funds accessed, Stopped (Received first).\nInstruments: Name — text; Type — a pick-list: check, money order, bank draft, other; Amount — money; Issuer — text; Issue date — a date; Image — a photo.\nPathways: Name — text; Jurisdiction — text; Method — a pick-list: deposit, collection, transfer, other; Typical time — text; Notes — long text.\nCompliance checks: Name — text; Result — a pick-list: pending, clear, flagged (pending first); Checked on — a date; Details — long text.\nLinks: Each instrument belongs to one case. Each case can have one chosen pathway. Each compliance check belongs to one case.\nScreens: Cases — every case by status, with early-warning flags first; open or add one. Case — its instrument, image, chosen pathway, checks and status. Pathways — the pathways you keep, by jurisdiction. Compliance — every flagged or pending check across cases.\nDirection: Like a quiet ledger on a desk, one calm page per case. Soft sage and white, a deeper green used sparingly. Rounded, friendly type, easy to read at a glance. Not a bank dashboard: no dense tables or alarms. Flagged checks shown as a soft amber note at the top of a case. Starts with sample entries — replace them with yours.\nWho it's for: You now, the people you run it for later.\nAssumed: records and tracks only; you sign in first and invite others later.",
+  "flags": {
+    "lane": 1,
+    "pieces": [],
+    "missing": [],
+    "look": {
+      "custom": false,
+      "confidence": 1
+    },
+    "statement": null,
+    "source": "classifier"
+  },
+  "bare": false,
+  "direction": "look",
+  "art": [],
+  "theme": {
+    "tokens": {
+      "--pristine-bg-canvas": "#f6f9f5",
+      "--pristine-bg-panel": "#e7f0e6",
+      "--pristine-fg": "#26352c",
+      "--pristine-fg-muted": "#515f54",
+      "--pristine-accent": "#4f7a5e",
+      "--pristine-accent-fg": "#ffffff",
+      "--pristine-danger": "#c4453c",
+      "--pristine-danger-solid": "#c4453c",
+      "--pristine-stroke": "color-mix(in srgb, #26352c 30%, transparent)",
+      "--pristine-bg": "color-mix(in srgb, #ffffff 75%, #f6f9f5)",
+      "--pristine-card-border": "calc(1px * var(--sk-border-intensity, 1)) solid var(--pristine-stroke)",
+      "--pristine-card-shadow": "none",
+      "--pristine-bg-subtle": "color-mix(in srgb, #f6f9f5 95%, #26352c)",
+      "--pristine-bg-muted": "color-mix(in srgb, #f6f9f5 92%, #26352c)",
+      "--pristine-bg-muted-strong": "color-mix(in srgb, #f6f9f5 87%, #26352c)",
+      "--pristine-bg-sunken": "color-mix(in srgb, #f6f9f5 97%, #26352c)",
+      "--pristine-hover": "color-mix(in srgb, #26352c 6%, transparent)",
+      "--pristine-focus": "color-mix(in srgb, #26352c 50%, transparent)",
+      "--pristine-scrim": "rgba(0, 0, 0, 0.35)",
+      "--pristine-fg-subtle": "color-mix(in srgb, #515f54 70%, #f6f9f5)",
+      "--pristine-icon": "color-mix(in srgb, #515f54 85%, #f6f9f5)",
+      "--pristine-stroke-strong": "color-mix(in srgb, color-mix(in srgb, #26352c 30%, transparent) 88%, #26352c)",
+      "--pristine-stroke-subtle": "color-mix(in srgb, color-mix(in srgb, #26352c 30%, transparent) 60%, #f6f9f5)",
+      "--pristine-stroke-control": "color-mix(in srgb, #f6f9f5 55%, #26352c)",
+      "--pristine-font": "\"Nunito\", sans-serif",
+      "--pristine-type-display-family": "\"Nunito\", sans-serif",
+      "--pristine-type-heading-family": "\"Nunito\", sans-serif",
+      "--pristine-type-title-family": "\"Nunito\", sans-serif",
+      "--pristine-radius-control": "min(calc(12px * var(--sk-shape-intensity, 1)), 12px)",
+      "--pristine-radius-menu": "min(calc(12px * var(--sk-shape-intensity, 1)), 12px)",
+      "--pristine-radius-dialog": "min(calc(12px * var(--sk-shape-intensity, 1)), 16px)"
+    },
+    "extras": "  --app-note-amber: #f8e8bd;\n  --app-note-amber-ink: #5a4310;\n  --pristine-radius-card: 16px !important;\n  --pristine-radius-panel: 20px !important;\n  --pristine-radius-pill: 999px !important;",
+    "appFonts": []
+  },
+  "ownLookFallback": false,
+  "colors": "theme"
+}

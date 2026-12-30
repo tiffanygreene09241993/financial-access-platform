@@ -1,0 +1,10 @@
+{
+  "title": "Financial Access Platform",
+  "icon": "leaf",
+  "description": "Financial Access Platform keeps pathways, cases, instruments and compliance checks.",
+  "engine": "static-managed",
+  "buildState": "ready",
+  "services": [
+    "storage"
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "routing": false,
+  "pristine": {
+    "version": "dbceef8028733094"
+  },
+  "kit": {
+    "id": "site-kit",
+    "shape": "rounded",
+    "border": "hairline",
+    "density": "airy",
+    "palette": {
+      "background": "#f6f9f5",
+      "surface": "#e7f0e6",
+      "text": "#26352c",
+      "muted": "#515f54",
+      "accent": "#4f7a5e",
+      "inverted": "#0d130f",
+      "editedRoles": [
+        "background",
+        "text"
+      ],
+      "follows": {
+        "background": {
+          "l": 0.9787,
+          "c": 0.0944,
+          "h": -17.29
+        },
+        "text": {
+          "l": 0.3124,
+          "c": 0.3937,
+          "h": 3.13
+        }
+      }
+    },
+    "paletteConfig": {
+      "color": "#4f7a5e",
+      "ground": "light",
+      "strength": 28,
+      "spread": 0,
+      "tint": 55,
+      "temperature": 0,
+      "contrast": 35,
+      "ink": "ground",
+      "button": "ink",
+      "surface": "page",
+      "anchor": "",
+      "pairedWith": ""
+    },
+    "fonts": {
+      "display": "Nunito",
+      "sans": "Nunito"
+    },
+    "version": "b197a98d8674f1a1"
+  },
+  "serverless": {
+    "version": "70d10604799a4cc5"
+  },
+  "siteInformation": {
+    "type": "organization",
+    "name": "Financial Access Platform",
+    "url": "https://tryforma.com/route-public/financial-access-platform/app/"
+  }
+}

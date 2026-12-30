@@ -1,0 +1,805 @@
+{
+  "tables": [
+    {
+      "name": "app_pathways",
+      "rows": [
+        {
+          "id": "5e05418d-4842-4bb7-a5f6-5f24af9d5698",
+          "name": "US Domestic Check Deposit via Mobile",
+          "jurisdiction": "United States",
+          "method": "deposit",
+          "typical_time": "1-3 business days",
+          "notes": "Customer photographs front and back. Keep endorsement line in frame.\nHold periods can apply to large amounts."
+        },
+        {
+          "id": "20076ddd-aa2e-44af-8958-f620fa8ca059",
+          "name": "Canada Cheque Collection at Branch",
+          "jurisdiction": "Canada",
+          "method": "collection",
+          "typical_time": "5-10 business days",
+          "notes": "Customer visits branch with original cheque and ID.\nBring two pieces of ID; no third-party endorsements."
+        },
+        {
+          "id": "a26a0805-0b8b-450c-a796-4e5451ce578d",
+          "name": "US Check Collection by Mail",
+          "jurisdiction": "United States",
+          "method": "collection",
+          "typical_time": "7-10 business days",
+          "notes": "Original check is mailed for collection.\nKeep a copy of the front and back on file."
+        },
+        {
+          "id": "6cde36ba-2924-4b6f-9be0-455001412573",
+          "name": "Mexico Money Order Collection in Monterrey",
+          "jurisdiction": "Mexico",
+          "method": "collection",
+          "typical_time": "3-7 business days",
+          "notes": "Original money order only, no photocopies.\nCustomer must present passport and proof of address."
+        },
+        {
+          "id": "fd135717-04a2-4216-84c6-4db2ca53f3cc",
+          "name": "Canada Cheque Deposit by Mobile",
+          "jurisdiction": "Canada",
+          "method": "deposit",
+          "typical_time": "1-3 business days",
+          "notes": "Customer photographs front and back.\nNote the currency of the cheque before depositing."
+        },
+        {
+          "id": "252e210f-2e1b-4d22-b5c8-75fbf2e48a38",
+          "name": "Mexico Cheque Deposit at Branch",
+          "jurisdiction": "Mexico",
+          "method": "deposit",
+          "typical_time": "3-5 business days",
+          "notes": "Customer brings the original cheque and ID.\nNote the currency of the cheque before depositing."
+        },
+        {
+          "id": "58fb3120-2aaa-4f24-80d6-063c16ed84c8",
+          "name": "US Bank Draft Transfer",
+          "jurisdiction": "United States",
+          "method": "transfer",
+          "typical_time": "2-4 business days",
+          "notes": "Used for bank drafts.\nReview by compliance before any next step is agreed."
+        },
+        {
+          "id": "38f09fca-fd07-4ecf-81aa-516b5d7a589c",
+          "name": "Canada Bank Draft Collection",
+          "jurisdiction": "Canada",
+          "method": "collection",
+          "typical_time": "5-8 business days",
+          "notes": "Verify the draft with the issuer before logging.\nAllow extra time for public holidays."
+        }
+      ]
+    },
+    {
+      "name": "app_cases",
+      "rows": [
+        {
+          "id": "196778c4-c08f-41eb-8747-9c0ae8c8ddde",
+          "customer_name": "Priya Raghunathan",
+          "customer_email": "priya.r@outlook.com",
+          "country": "United States",
+          "opened_on": "2026-11-30",
+          "pathway_id": "58fb3120-2aaa-4f24-80d6-063c16ed84c8",
+          "notes": "Cheque above standard clearing threshold.\nCompliance review flagged for source of funds.",
+          "status": "submitted"
+        },
+        {
+          "id": "c2449bc1-51a2-4324-99e9-fe5a79799899",
+          "customer_name": "Tomasz Kowalczyk",
+          "customer_email": "tomasz.k@kowalczykbuild.de",
+          "country": "Canada",
+          "opened_on": "2026-12-02",
+          "pathway_id": "fd135717-04a2-4216-84c6-4db2ca53f3cc",
+          "notes": "Cheque received, signed collection form returned.\nFunds cleared last week, customer confirmed by email.",
+          "status": "funds_accessed"
+        },
+        {
+          "id": "f1241d9f-8d2d-409a-9476-fce2c5eace26",
+          "customer_name": "Lucia Fernandes",
+          "customer_email": "lucia.fernandes@fernandesfarm.ca",
+          "country": "Canada",
+          "opened_on": "2026-12-10",
+          "pathway_id": "20076ddd-aa2e-44af-8958-f620fa8ca059",
+          "notes": "Customer booked branch visit for January.\nOriginal cheque and ID to bring; no third-party endorsement.",
+          "status": "received"
+        },
+        {
+          "id": "c7767deb-2dfa-4a3f-a5dc-f15e26d264e2",
+          "customer_name": "Daniel Reyes",
+          "customer_email": "d.reyes@reyesplumbing.com",
+          "country": "Mexico",
+          "opened_on": "2026-12-15",
+          "pathway_id": "6cde36ba-2924-4b6f-9be0-455001412573",
+          "notes": "Original money order received, passport copy on file.\nProof of address still needed before collection.",
+          "status": "in_review"
+        },
+        {
+          "id": "3ee7fac1-a9df-4bf8-9262-f36af3106987",
+          "customer_name": "Amara Okafor",
+          "customer_email": "amara.okafor@mailbox.ng",
+          "country": "Canada",
+          "opened_on": "2026-12-22",
+          "pathway_id": "38f09fca-fd07-4ecf-81aa-516b5d7a589c",
+          "notes": "Draft from a Canadian commercial bank, amount confirmed by phone.\nWaiting on issuer callback for public holiday delay.",
+          "status": "pathway_chosen"
+        },
+        {
+          "id": "014a7884-e467-4677-9db5-a5a9095d047d",
+          "customer_name": "Helen Whitcombe",
+          "customer_email": "helen.whitcombe@gmail.com",
+          "country": "Mexico",
+          "opened_on": "2026-12-26",
+          "status": "received"
+        }
+      ]
+    },
+    {
+      "name": "app_instruments",
+      "rows": [
+        {
+          "id": "7349593b-06ce-429c-b3df-8165688469c8",
+          "name": "Priya's Cheque No. 4471",
+          "case_id": "196778c4-c08f-41eb-8747-9c0ae8c8ddde",
+          "type": "check",
+          "amount": 18500,
+          "issuer": "US Regional Bank",
+          "issue_date": "2026-11-24",
+          "image": {
+            "ref": {
+              "spaceId": "01a2c4d7-f0d2-77e3-8b75-55def92e407b",
+              "hash": "4d818c49fe17dcddb2f75804d02539ea",
+              "type": "image/webp",
+              "width": 1024,
+              "height": 1024
+            },
+            "name": "instruments-1-priya-s-sydney-cheque-no-4471.webp",
+            "uploadedAt": "2026-12-30T02:46:58.687Z"
+          }
+        },
+        {
+          "id": "baac0d97-3654-418f-b6c6-f7c7896ca226",
+          "name": "Priya's Business Bank Draft",
+          "case_id": "196778c4-c08f-41eb-8747-9c0ae8c8ddde",
+          "type": "bank_draft",
+          "amount": 7200,
+          "issuer": "US Commercial Bank",
+          "issue_date": "2026-11-27",
+          "image": {
+            "ref": {
+              "spaceId": "01a2c4d7-f0d2-77e3-8b75-55def92e407b",
+              "hash": "c4fb71524922681fe603417c06bf481a",
+              "type": "image/webp",
+              "width": 1024,
+              "height": 1024
+            },
+            "name": "instruments-2-priya-s-business-bank-draft.webp",
+            "uploadedAt": "2026-12-30T02:46:58.687Z"
+          }
+        },
+        {
+          "id": "61ad413f-cba6-4e53-a11b-a6c47f0a9d7f",
+          "name": "Priya's Consulting Fee Money Order",
+          "case_id": "196778c4-c08f-41eb-8747-9c0ae8c8ddde",
+          "type": "money_order",
+          "amount": 950,
+          "issuer": "US Postal Service",
+          "issue_date": "2026-12-03",
+          "image": {
+            "ref": {
+              "spaceId": "01a2c4d7-f0d2-77e3-8b75-55def92e407b",
+              "hash": "8e68895d9859fa1ea1a74e95c5820c41",
+              "type": "image/webp",
+              "width": 1024,
+              "height": 1024
+            },
+            "name": "instruments-3-priya-s-consulting-fee-money-order.webp",
+            "uploadedAt": "2026-12-30T02:46:58.687Z"
+          }
+        },
+        {
+          "id": "a675e01c-e402-41ed-8371-c8322d6b767b",
+          "name": "Tomasz's Contractor Cheque",
+          "case_id": "c2449bc1-51a2-4324-99e9-fe5a79799899",
+          "type": "check",
+          "amount": 12400,
+          "issuer": "Canadian Credit Union",
+          "issue_date": "2026-12-04",
+          "image": {
+            "ref": {
+              "spaceId": "01a2c4d7-f0d2-77e3-8b75-55def92e407b",
+              "hash": "b3a1104c8ca792fff625d92a3a2daf72",
+              "type": "image/webp",
+              "width": 1024,
+              "height": 1024
+            },
+            "name": "instruments-4-tomasz-s-euro-cheque-kowalczyk-bau.webp",
+            "uploadedAt": "2026-12-30T02:46:58.687Z"
+          }
+        },
+        {
+          "id": "ddf4b5c6-e4a4-4910-b5f4-c055a09bb7fd",
+          "name": "Tomasz's Supplier Bank Draft",
+          "case_id": "c2449bc1-51a2-4324-99e9-fe5a79799899",
+          "type": "bank_draft",
+          "amount": 5850,
+          "issuer": "Canadian Commercial Bank",
+          "issue_date": "2026-12-08",
+          "image": {
+            "ref": {
+              "spaceId": "01a2c4d7-f0d2-77e3-8b75-55def92e407b",
+              "hash": "1e0d288c8d420184b461f22cfe3fd8d0",
+              "type": "image/webp",
+              "width": 1024,
+              "height": 1024
+            },
+            "name": "instruments-5-tomasz-s-supplier-bank-draft.webp",
+            "uploadedAt": "2026-12-30T02:46:58.687Z"
+          }
+        },
+        {
+          "id": "9cae409e-03f1-46a4-a04f-75ca31802174",
+          "name": "Daniel's Plumbing Job Money Order",
+          "case_id": "c7767deb-2dfa-4a3f-a5dc-f15e26d264e2",
+          "type": "money_order",
+          "amount": 2300,
+          "issuer": "Mexican Commercial Bank",
+          "issue_date": "2026-12-09",
+          "image": {
+            "ref": {
+              "spaceId": "01a2c4d7-f0d2-77e3-8b75-55def92e407b",
+              "hash": "968f73acd2840b831f2f5034b7816a2a",
+              "type": "image/webp",
+              "width": 1024,
+              "height": 1024
+            },
+            "name": "instruments-6-daniel-s-plumbing-job-money-order.webp",
+            "uploadedAt": "2026-12-30T02:46:58.687Z"
+          }
+        },
+        {
+          "id": "3bb5a057-c13c-4a82-923e-323daeea6f7b",
+          "name": "Tomasz's Site Retention Cheque",
+          "case_id": "c2449bc1-51a2-4324-99e9-fe5a79799899",
+          "type": "check",
+          "amount": 2100,
+          "issuer": "Canadian Credit Union",
+          "issue_date": "2026-12-11",
+          "image": {
+            "ref": {
+              "spaceId": "01a2c4d7-f0d2-77e3-8b75-55def92e407b",
+              "hash": "fcb5e358bf0e1eda1880f4a53c748c2b",
+              "type": "image/webp",
+              "width": 1024,
+              "height": 1024
+            },
+            "name": "instruments-7-tomasz-s-site-retention-cheque.webp",
+            "uploadedAt": "2026-12-30T02:46:58.687Z"
+          }
+        },
+        {
+          "id": "b4b36a3f-3fe3-4c75-9fcc-a8da8509b050",
+          "name": "Lucia's Farm Co-op Cheque",
+          "case_id": "f1241d9f-8d2d-409a-9476-fce2c5eace26",
+          "type": "check",
+          "amount": 9300,
+          "issuer": "Canadian Chartered Bank",
+          "issue_date": "2026-12-12",
+          "image": {
+            "ref": {
+              "spaceId": "01a2c4d7-f0d2-77e3-8b75-55def92e407b",
+              "hash": "e312ba896260fb062769a8fc56468eab",
+              "type": "image/webp",
+              "width": 1024,
+              "height": 1024
+            },
+            "name": "instruments-8-lucia-s-farm-co-op-cheque.webp",
+            "uploadedAt": "2026-12-30T02:46:58.687Z"
+          }
+        },
+        {
+          "id": "d23ca85b-e41f-4f73-87dc-6a8a28cf07b5",
+          "name": "Daniel's Contractor Cheque Reyes",
+          "case_id": "c7767deb-2dfa-4a3f-a5dc-f15e26d264e2",
+          "type": "check",
+          "amount": 6800,
+          "issuer": "Mexican Commercial Bank",
+          "issue_date": "2026-12-13",
+          "image": {
+            "ref": {
+              "spaceId": "01a2c4d7-f0d2-77e3-8b75-55def92e407b",
+              "hash": "d887f8c84048ce099ce62d220111ef9d",
+              "type": "image/webp",
+              "width": 1024,
+              "height": 1024
+            },
+            "name": "instruments-9-daniel-s-contractor-cheque-reyes.webp",
+            "uploadedAt": "2026-12-30T02:46:58.687Z"
+          }
+        },
+        {
+          "id": "427aad8f-6a66-4705-bb0b-13176e94c676",
+          "name": "Tomasz's Materials Money Order",
+          "case_id": "c2449bc1-51a2-4324-99e9-fe5a79799899",
+          "type": "money_order",
+          "amount": 640,
+          "issuer": "Canada Post",
+          "issue_date": "2026-12-15",
+          "image": {
+            "ref": {
+              "spaceId": "01a2c4d7-f0d2-77e3-8b75-55def92e407b",
+              "hash": "982f84cea3686ce2529925e01639866c",
+              "type": "image/webp",
+              "width": 1024,
+              "height": 1024
+            },
+            "name": "instruments-10-tomasz-s-materials-money-order.webp",
+            "uploadedAt": "2026-12-30T02:46:58.687Z"
+          }
+        },
+        {
+          "id": "1853428d-e222-48bc-815d-7431016af761",
+          "name": "Lucia's Grain Sale Bank Draft",
+          "case_id": "f1241d9f-8d2d-409a-9476-fce2c5eace26",
+          "type": "bank_draft",
+          "amount": 4750,
+          "issuer": "Canadian Chartered Bank",
+          "issue_date": "2026-12-16",
+          "image": {
+            "ref": {
+              "spaceId": "01a2c4d7-f0d2-77e3-8b75-55def92e407b",
+              "hash": "bcbe3dfaa3cf45124e502ae0e1e020b3",
+              "type": "image/webp",
+              "width": 1024,
+              "height": 1024
+            },
+            "name": "instruments-11-lucia-s-grain-sale-bank-draft.webp",
+            "uploadedAt": "2026-12-30T02:46:58.687Z"
+          }
+        },
+        {
+          "id": "4b61033e-46b9-4689-b02d-f8bc3fda5578",
+          "name": "Daniel's Parts Supplier Bank Draft",
+          "case_id": "c7767deb-2dfa-4a3f-a5dc-f15e26d264e2",
+          "type": "bank_draft",
+          "amount": 3150,
+          "issuer": "Mexican Commercial Bank",
+          "issue_date": "2026-12-17",
+          "image": {
+            "ref": {
+              "spaceId": "01a2c4d7-f0d2-77e3-8b75-55def92e407b",
+              "hash": "7db3db8033d36b05edd16404e42818f3",
+              "type": "image/webp",
+              "width": 1024,
+              "height": 1024
+            },
+            "name": "instruments-12-daniel-s-parts-supplier-bank-draft.webp",
+            "uploadedAt": "2026-12-30T02:46:58.687Z"
+          }
+        },
+        {
+          "id": "8a60c8ba-4d29-42f0-80ab-8e44a04c3ee3",
+          "name": "Priya's Rental Income Cheque No. 1182",
+          "case_id": "196778c4-c08f-41eb-8747-9c0ae8c8ddde",
+          "type": "check",
+          "amount": 3640,
+          "issuer": "US Regional Bank",
+          "issue_date": "2026-12-18",
+          "image": {
+            "ref": {
+              "spaceId": "01a2c4d7-f0d2-77e3-8b75-55def92e407b",
+              "hash": "2ca052318bcd3d2786c69e15b99c7868",
+              "type": "image/png",
+              "width": 900,
+              "height": 600
+            },
+            "name": "sample-picture-1.png",
+            "uploadedAt": "2026-12-30T02:46:59.443Z"
+          }
+        },
+        {
+          "id": "e1655f06-c669-4b41-b714-312df4824fed",
+          "name": "Lucia's Seed Supplier Cheque",
+          "case_id": "f1241d9f-8d2d-409a-9476-fce2c5eace26",
+          "type": "check",
+          "amount": 1280,
+          "issuer": "Canadian Credit Union",
+          "issue_date": "2026-12-19",
+          "image": {
+            "ref": {
+              "spaceId": "01a2c4d7-f0d2-77e3-8b75-55def92e407b",
+              "hash": "e010c21cc57c90c6310fa2f65aef5e36",
+              "type": "image/png",
+              "width": 900,
+              "height": 600
+            },
+            "name": "sample-picture-2.png",
+            "uploadedAt": "2026-12-30T02:46:59.443Z"
+          }
+        },
+        {
+          "id": "27529b75-1d24-4c22-8d33-cc4a071eb188",
+          "name": "Amara's Business Bank Draft",
+          "case_id": "3ee7fac1-a9df-4bf8-9262-f36af3106987",
+          "type": "bank_draft",
+          "amount": 15000,
+          "issuer": "Canadian Commercial Bank",
+          "issue_date": "2026-12-20",
+          "image": {
+            "ref": {
+              "spaceId": "01a2c4d7-f0d2-77e3-8b75-55def92e407b",
+              "hash": "b70c28d6561640b8ccc8c9fbc4aa7ee3",
+              "type": "image/png",
+              "width": 900,
+              "height": 600
+            },
+            "name": "sample-picture-3.png",
+            "uploadedAt": "2026-12-30T02:46:59.443Z"
+          }
+        },
+        {
+          "id": "c7c2e0b1-ad60-45c8-a40b-62e5f74e3233",
+          "name": "Amara's Trade Payment Cheque",
+          "case_id": "3ee7fac1-a9df-4bf8-9262-f36af3106987",
+          "type": "check",
+          "amount": 4200,
+          "issuer": "Canadian Chartered Bank",
+          "issue_date": "2026-12-21",
+          "image": {
+            "ref": {
+              "spaceId": "01a2c4d7-f0d2-77e3-8b75-55def92e407b",
+              "hash": "6d5c286f0aa9f2e3a078bea4741188aa",
+              "type": "image/png",
+              "width": 900,
+              "height": 600
+            },
+            "name": "sample-picture-4.png",
+            "uploadedAt": "2026-12-30T02:46:59.443Z"
+          }
+        },
+        {
+          "id": "3fd4bc5c-d429-4bf2-8012-4a84650c1abe",
+          "name": "Lucia's Equipment Lease Money Order",
+          "case_id": "f1241d9f-8d2d-409a-9476-fce2c5eace26",
+          "type": "money_order",
+          "amount": 420,
+          "issuer": "Canada Post",
+          "issue_date": "2026-12-22",
+          "image": {
+            "ref": {
+              "spaceId": "01a2c4d7-f0d2-77e3-8b75-55def92e407b",
+              "hash": "2ca052318bcd3d2786c69e15b99c7868",
+              "type": "image/png",
+              "width": 900,
+              "height": 600
+            },
+            "name": "sample-picture-1.png",
+            "uploadedAt": "2026-12-30T02:46:59.443Z"
+          }
+        },
+        {
+          "id": "76280b36-086a-4652-a69a-adb476babbd4",
+          "name": "Helen's Savings Cooperative Cheque",
+          "case_id": "014a7884-e467-4677-9db5-a5a9095d047d",
+          "type": "check",
+          "amount": 5400,
+          "issuer": "Mexican Savings Cooperative",
+          "issue_date": "2026-12-22",
+          "image": {
+            "ref": {
+              "spaceId": "01a2c4d7-f0d2-77e3-8b75-55def92e407b",
+              "hash": "e010c21cc57c90c6310fa2f65aef5e36",
+              "type": "image/png",
+              "width": 900,
+              "height": 600
+            },
+            "name": "sample-picture-2.png",
+            "uploadedAt": "2026-12-30T02:46:59.443Z"
+          }
+        },
+        {
+          "id": "a701f8f6-298c-4347-baa5-ab6ee618a123",
+          "name": "Amara's Equipment Money Order",
+          "case_id": "3ee7fac1-a9df-4bf8-9262-f36af3106987",
+          "type": "money_order",
+          "amount": 560,
+          "issuer": "Canada Post",
+          "issue_date": "2026-12-23",
+          "image": {
+            "ref": {
+              "spaceId": "01a2c4d7-f0d2-77e3-8b75-55def92e407b",
+              "hash": "b70c28d6561640b8ccc8c9fbc4aa7ee3",
+              "type": "image/png",
+              "width": 900,
+              "height": 600
+            },
+            "name": "sample-picture-3.png",
+            "uploadedAt": "2026-12-30T02:46:59.443Z"
+          }
+        },
+        {
+          "id": "6b4a8e28-e557-4845-adfc-257432cf177f",
+          "name": "Daniel's Van Lease Money Order",
+          "case_id": "c7767deb-2dfa-4a3f-a5dc-f15e26d264e2",
+          "type": "money_order",
+          "amount": 780,
+          "issuer": "Mexican Commercial Bank",
+          "issue_date": "2026-12-24",
+          "image": {
+            "ref": {
+              "spaceId": "01a2c4d7-f0d2-77e3-8b75-55def92e407b",
+              "hash": "6d5c286f0aa9f2e3a078bea4741188aa",
+              "type": "image/png",
+              "width": 900,
+              "height": 600
+            },
+            "name": "sample-picture-4.png",
+            "uploadedAt": "2026-12-30T02:46:59.443Z"
+          }
+        },
+        {
+          "id": "52634bbd-a9a4-48a0-9c41-e70f514a9cdc",
+          "name": "Helen's Estate Bank Draft",
+          "case_id": "014a7884-e467-4677-9db5-a5a9095d047d",
+          "type": "bank_draft",
+          "amount": 11250,
+          "issuer": "Mexican Commercial Bank",
+          "issue_date": "2026-12-24",
+          "image": {
+            "ref": {
+              "spaceId": "01a2c4d7-f0d2-77e3-8b75-55def92e407b",
+              "hash": "2ca052318bcd3d2786c69e15b99c7868",
+              "type": "image/png",
+              "width": 900,
+              "height": 600
+            },
+            "name": "sample-picture-1.png",
+            "uploadedAt": "2026-12-30T02:46:59.443Z"
+          }
+        },
+        {
+          "id": "b47a753f-6644-4a8d-818d-6f0303940edc",
+          "name": "Amara's Family Transfer Draft",
+          "case_id": "3ee7fac1-a9df-4bf8-9262-f36af3106987",
+          "type": "other",
+          "amount": 2750,
+          "issuer": "Canadian Commercial Bank",
+          "issue_date": "2026-12-25",
+          "image": {
+            "ref": {
+              "spaceId": "01a2c4d7-f0d2-77e3-8b75-55def92e407b",
+              "hash": "e010c21cc57c90c6310fa2f65aef5e36",
+              "type": "image/png",
+              "width": 900,
+              "height": 600
+            },
+            "name": "sample-picture-2.png",
+            "uploadedAt": "2026-12-30T02:46:59.443Z"
+          }
+        },
+        {
+          "id": "f5366f88-1bab-4a11-b9c2-1b4e73c1c74f",
+          "name": "Helen's Pension Other Payment Slip",
+          "case_id": "014a7884-e467-4677-9db5-a5a9095d047d",
+          "type": "other",
+          "amount": 860,
+          "issuer": "Mexican Pension Agency",
+          "issue_date": "2026-12-26",
+          "image": {
+            "ref": {
+              "spaceId": "01a2c4d7-f0d2-77e3-8b75-55def92e407b",
+              "hash": "b70c28d6561640b8ccc8c9fbc4aa7ee3",
+              "type": "image/png",
+              "width": 900,
+              "height": 600
+            },
+            "name": "sample-picture-3.png",
+            "uploadedAt": "2026-12-30T02:46:59.443Z"
+          }
+        },
+        {
+          "id": "e7c46d89-3f68-48f7-beb3-dca9fc44c8d4",
+          "name": "Helen's Garden Sale Cheque",
+          "case_id": "014a7884-e467-4677-9db5-a5a9095d047d",
+          "type": "check",
+          "amount": 1975,
+          "issuer": "Mexican Commercial Bank",
+          "issue_date": "2026-12-27",
+          "image": {
+            "ref": {
+              "spaceId": "01a2c4d7-f0d2-77e3-8b75-55def92e407b",
+              "hash": "6d5c286f0aa9f2e3a078bea4741188aa",
+              "type": "image/png",
+              "width": 900,
+              "height": 600
+            },
+            "name": "sample-picture-4.png",
+            "uploadedAt": "2026-12-30T02:46:59.443Z"
+          }
+        }
+      ]
+    },
+    {
+      "name": "app_compliance_checks",
+      "rows": [
+        {
+          "id": "da2e95c5-26b5-4737-8231-fecedf0ee64a",
+          "name": "Tomasz's contractor cheque: drawer confirmed",
+          "case_id": "c2449bc1-51a2-4324-99e9-fe5a79799899",
+          "result": "clear",
+          "checked_on": "2026-12-06",
+          "details": "Issuing credit union confirmed drawer account.\nSigned collection form on file."
+        },
+        {
+          "id": "fea64938-4a1f-4fd6-bc11-78e568f63e0e",
+          "name": "Tomasz's supplier draft: currency check",
+          "case_id": "c2449bc1-51a2-4324-99e9-fe5a79799899",
+          "result": "clear",
+          "checked_on": "2026-12-10",
+          "details": "Draft is in Canadian dollars, within six months.\nNo issues found."
+        },
+        {
+          "id": "1416fdda-4b95-4a9e-a3f2-c9898b87586e",
+          "name": "Priya's cheque: clearing hold queried",
+          "case_id": "196778c4-c08f-41eb-8747-9c0ae8c8ddde",
+          "result": "flagged",
+          "checked_on": "2026-12-12",
+          "details": "Cheque No. 4471 over standard clearing threshold.\nSource of funds letter requested from customer."
+        },
+        {
+          "id": "19511150-594c-44f0-97dc-b922dc574981",
+          "name": "Tomasz's retention cheque: payee name",
+          "case_id": "c2449bc1-51a2-4324-99e9-fe5a79799899",
+          "result": "clear",
+          "checked_on": "2026-12-13",
+          "details": "Payee matches the contractor name on the cheque.\nIssuer reference noted."
+        },
+        {
+          "id": "9a391fe3-78de-4428-964a-1e2a2b5969b2",
+          "name": "Priya's business draft: issuer confirmation",
+          "case_id": "196778c4-c08f-41eb-8747-9c0ae8c8ddde",
+          "result": "clear",
+          "checked_on": "2026-12-15",
+          "details": "Issuing bank confirmed draft is genuine and unused.\nAmount matches the upload."
+        },
+        {
+          "id": "60018210-f3f5-4f07-bc31-4ba91fea945f",
+          "name": "Tomasz's materials order: duplicate check",
+          "case_id": "c2449bc1-51a2-4324-99e9-fe5a79799899",
+          "result": "flagged",
+          "checked_on": "2026-12-17",
+          "details": "Money order number matches an earlier upload.\nHold until customer explains the duplicate."
+        },
+        {
+          "id": "acf0386f-6f81-43b3-a1eb-b71f987b5ce4",
+          "name": "Priya's money order: ID match",
+          "case_id": "196778c4-c08f-41eb-8747-9c0ae8c8ddde",
+          "result": "clear",
+          "checked_on": "2026-12-18",
+          "details": "Government ID name matches payee on the US Postal Service money order.\nNo further action."
+        },
+        {
+          "id": "84c813b7-a016-4b18-89a6-5e6aecc3a75e",
+          "name": "Daniel's plumbing money order: passport match",
+          "case_id": "c7767deb-2dfa-4a3f-a5dc-f15e26d264e2",
+          "result": "clear",
+          "checked_on": "2026-12-19",
+          "details": "Passport copy matches the payee on the money order.\nOriginal received."
+        },
+        {
+          "id": "e3cf4eeb-3860-46f0-9765-02622e2b57cb",
+          "name": "Daniel's contractor cheque: issuer check",
+          "case_id": "c7767deb-2dfa-4a3f-a5dc-f15e26d264e2",
+          "result": "flagged",
+          "checked_on": "2026-12-22",
+          "details": "Issuing bank reports a stop-payment on the cheque.\nCustomer asked to explain before any collection."
+        },
+        {
+          "id": "80cb8bc4-e97b-4798-8eef-b7350f1db8c7",
+          "name": "Amara's trade cheque: payee check",
+          "case_id": "3ee7fac1-a9df-4bf8-9262-f36af3106987",
+          "result": "clear",
+          "checked_on": "2026-12-24",
+          "details": "Issuing bank confirmed the payee name.\nCheque is within validity."
+        },
+        {
+          "id": "6d80ff8a-4f7b-442a-bbf2-86665a2fd9a9",
+          "name": "Amara's family draft: source of funds",
+          "case_id": "3ee7fac1-a9df-4bf8-9262-f36af3106987",
+          "result": "flagged",
+          "checked_on": "2026-12-26",
+          "details": "Transfer draft lacks a sender reference.\nSource of funds letter needed before next step."
+        },
+        {
+          "id": "1cab651a-bc4a-47a7-b563-fe9d16408238",
+          "name": "Priya's rental cheque: sanctions screen",
+          "case_id": "196778c4-c08f-41eb-8747-9c0ae8c8ddde",
+          "result": "pending",
+          "details": "Screen of drawer name queued.\nResult still to come back."
+        },
+        {
+          "id": "dfdd6772-d182-4630-9821-f2a0e4be08a9",
+          "name": "Lucia's farm cheque: ID review",
+          "case_id": "f1241d9f-8d2d-409a-9476-fce2c5eace26",
+          "result": "pending",
+          "details": "Two pieces of ID requested for branch visit.\nNo third-party endorsement on cheque."
+        },
+        {
+          "id": "69891291-2723-4d6a-9ba4-a7069ff34fb6",
+          "name": "Lucia's grain draft: issuer confirmation",
+          "case_id": "f1241d9f-8d2d-409a-9476-fce2c5eace26",
+          "result": "pending",
+          "details": "Awaiting issuer verification call.\nDraft is in Canadian dollars."
+        },
+        {
+          "id": "bb7ccf4f-cab3-4e9c-9832-2666e2667cf3",
+          "name": "Lucia's seed cheque: drawer check",
+          "case_id": "f1241d9f-8d2d-409a-9476-fce2c5eace26",
+          "result": "pending",
+          "details": "Drawer check not yet run.\nTo be done before the January visit."
+        },
+        {
+          "id": "201bdbe0-7b11-4e87-8155-9646e1a0ef97",
+          "name": "Lucia's lease money order: issuer lookup",
+          "case_id": "f1241d9f-8d2d-409a-9476-fce2c5eace26",
+          "result": "pending",
+          "details": "Canada Post issuer lookup started.\nCopy of lease agreement requested."
+        },
+        {
+          "id": "6d32d712-e6d5-41fc-a0dd-d11f3bc7b114",
+          "name": "Daniel's parts draft: issuer verification",
+          "case_id": "c7767deb-2dfa-4a3f-a5dc-f15e26d264e2",
+          "result": "pending",
+          "details": "Issuer verification letter requested.\nProof of address still outstanding."
+        },
+        {
+          "id": "cb0a64d7-1d4b-4433-ae80-f237c16185cd",
+          "name": "Daniel's van lease: lessor details",
+          "case_id": "c7767deb-2dfa-4a3f-a5dc-f15e26d264e2",
+          "result": "pending",
+          "details": "Lessor details being confirmed.\nDue back from compliance next week."
+        },
+        {
+          "id": "ba2d3d31-f73a-4260-898a-c2a45d581865",
+          "name": "Amara's business draft: issuer call",
+          "case_id": "3ee7fac1-a9df-4bf8-9262-f36af3106987",
+          "result": "pending",
+          "details": "Issuer callback outstanding.\nPublic holiday delay noted."
+        },
+        {
+          "id": "15cc509a-31c9-4236-8eaf-c71797247094",
+          "name": "Amara's equipment money order: serial check",
+          "case_id": "3ee7fac1-a9df-4bf8-9262-f36af3106987",
+          "result": "pending",
+          "details": "Issuer serial number check queued.\nResult expected after the holiday."
+        },
+        {
+          "id": "2e60aa3d-0f47-447d-9f2f-b77eb5f27bf4",
+          "name": "Helen's savings cooperative cheque: drawer check",
+          "case_id": "014a7884-e467-4677-9db5-a5a9095d047d",
+          "result": "pending",
+          "details": "Drawer check requested.\nNo result yet."
+        },
+        {
+          "id": "3c989d91-572f-4b61-918b-6f1c0614a6f2",
+          "name": "Helen's estate draft: attorney letter",
+          "case_id": "014a7884-e467-4677-9db5-a5a9095d047d",
+          "result": "pending",
+          "details": "Estate draft needs an attorney letter.\nChecking is on hold until it arrives."
+        },
+        {
+          "id": "004e3190-ed0e-46c4-a076-4664e2e2b0d9",
+          "name": "Helen's pension slip: authenticity",
+          "case_id": "014a7884-e467-4677-9db5-a5a9095d047d",
+          "result": "pending",
+          "details": "Pension agency slip under review.\nIdentity check with customer booked."
+        },
+        {
+          "id": "68bdef7d-5bfc-46e0-8f2d-3615ed9ca152",
+          "name": "Helen's garden sale cheque: issuer check",
+          "case_id": "014a7884-e467-4677-9db5-a5a9095d047d",
+          "result": "pending",
+          "details": "Cheque queued for verification.\nCustomer ID still to be copied."
+        }
+      ]
+    }
+  ]
+}

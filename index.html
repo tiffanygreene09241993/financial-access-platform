@@ -1,0 +1,40 @@
+<!doctype html>
+<!-- The web-app KERNEL — the plumbing page every web app is authored over: a
+     REAL React app on the CONTAINERLESS static-managed engine, using pristine
+     components for real (FORMA-EXTENSIONS.md "Real components in a static
+     space"):
+
+       - pristine.css is <link>ed LIVE from Forma (/forma/pristine-dist/…) —
+         apps are IN Forma, and pristine + its fonts are the ONE thing an
+         app may take from it (the strict Forma dependency contract);
+       - app.jsx is authored JSX with NO build step — the serve path
+         transpiles it on the way out (module-transpile.ts);
+       - the bare imports (react, react-dom/client, pristine, lucide-react,
+         workspace-key) resolve through the import map the serve chain
+         injects into any page carrying a module script — nothing here
+         hand-authors the map;
+       - the theme bridge is pristine's REAL hook (usePristineHostTheme), in
+         app.jsx's KERNEL block.
+
+     This page carries NO visual opinion: app.jsx composes whatever shape the
+     app's ask calls for. In-app routes are hash-based (#/…), so navigation
+     never escapes the served page's path prefix.
+
+     The API is serverless functions (functions/*.js at api/<name>) over the
+     connected workspace database, generated per app. URLs to the SPACE'S OWN
+     files stay RELATIVE (app.jsx, app.css, api/…) — the app serves under a
+     path prefix; /forma/pristine-dist is root-relative ON PURPOSE (it
+     addresses Forma). -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Web App</title>
+    <link rel="stylesheet" href="/forma/pristine-dist/pristine.css" />
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="app.jsx"></script>
+  </body>
+</html>

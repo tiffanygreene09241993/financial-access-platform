@@ -1,0 +1,307 @@
+{
+  "version": "3",
+  "tables": [
+    {
+      "name": "app_pathways",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid primary key default uuidv7()"
+        },
+        {
+          "name": "space_id",
+          "type": "uuid not null"
+        },
+        {
+          "name": "name",
+          "type": "text not null"
+        },
+        {
+          "name": "jurisdiction",
+          "type": "text"
+        },
+        {
+          "name": "method",
+          "type": "text"
+        },
+        {
+          "name": "typical_time",
+          "type": "text"
+        },
+        {
+          "name": "notes",
+          "type": "text"
+        },
+        {
+          "name": "member_id",
+          "type": "text"
+        },
+        {
+          "name": "member_name",
+          "type": "text"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz not null default now()"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz not null default now()"
+        }
+      ],
+      "indexes": [
+        {
+          "columns": [
+            "space_id"
+          ]
+        },
+        {
+          "columns": [
+            "space_id",
+            "member_id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "app_cases",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid primary key default uuidv7()"
+        },
+        {
+          "name": "space_id",
+          "type": "uuid not null"
+        },
+        {
+          "name": "customer_name",
+          "type": "text not null"
+        },
+        {
+          "name": "customer_email",
+          "type": "text"
+        },
+        {
+          "name": "country",
+          "type": "text"
+        },
+        {
+          "name": "opened_on",
+          "type": "date"
+        },
+        {
+          "name": "pathway_id",
+          "type": "uuid",
+          "references": {
+            "table": "app_pathways",
+            "onDelete": "set null"
+          }
+        },
+        {
+          "name": "notes",
+          "type": "text"
+        },
+        {
+          "name": "status",
+          "type": "text default 'received'"
+        },
+        {
+          "name": "legal_eligibility",
+          "type": "text"
+        },
+        {
+          "name": "member_id",
+          "type": "text"
+        },
+        {
+          "name": "member_name",
+          "type": "text"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz not null default now()"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz not null default now()"
+        }
+      ],
+      "indexes": [
+        {
+          "columns": [
+            "space_id"
+          ]
+        },
+        {
+          "columns": [
+            "space_id",
+            "member_id"
+          ]
+        },
+        {
+          "columns": [
+            "space_id",
+            "pathway_id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "app_instruments",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid primary key default uuidv7()"
+        },
+        {
+          "name": "space_id",
+          "type": "uuid not null"
+        },
+        {
+          "name": "name",
+          "type": "text not null"
+        },
+        {
+          "name": "case_id",
+          "type": "uuid",
+          "references": {
+            "table": "app_cases",
+            "onDelete": "set null"
+          }
+        },
+        {
+          "name": "type",
+          "type": "text"
+        },
+        {
+          "name": "amount",
+          "type": "numeric"
+        },
+        {
+          "name": "issuer",
+          "type": "text"
+        },
+        {
+          "name": "issue_date",
+          "type": "date"
+        },
+        {
+          "name": "image",
+          "type": "jsonb"
+        },
+        {
+          "name": "currency",
+          "type": "text"
+        },
+        {
+          "name": "member_id",
+          "type": "text"
+        },
+        {
+          "name": "member_name",
+          "type": "text"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz not null default now()"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz not null default now()"
+        }
+      ],
+      "indexes": [
+        {
+          "columns": [
+            "space_id"
+          ]
+        },
+        {
+          "columns": [
+            "space_id",
+            "member_id"
+          ]
+        },
+        {
+          "columns": [
+            "space_id",
+            "case_id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "app_compliance_checks",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid primary key default uuidv7()"
+        },
+        {
+          "name": "space_id",
+          "type": "uuid not null"
+        },
+        {
+          "name": "name",
+          "type": "text not null"
+        },
+        {
+          "name": "case_id",
+          "type": "uuid",
+          "references": {
+            "table": "app_cases",
+            "onDelete": "set null"
+          }
+        },
+        {
+          "name": "result",
+          "type": "text default 'pending'"
+        },
+        {
+          "name": "checked_on",
+          "type": "date"
+        },
+        {
+          "name": "details",
+          "type": "text"
+        },
+        {
+          "name": "member_id",
+          "type": "text"
+        },
+        {
+          "name": "member_name",
+          "type": "text"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz not null default now()"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz not null default now()"
+        }
+      ],
+      "indexes": [
+        {
+          "columns": [
+            "space_id"
+          ]
+        },
+        {
+          "columns": [
+            "space_id",
+            "member_id"
+          ]
+        },
+        {
+          "columns": [
+            "space_id",
+            "case_id"
+          ]
+        }
+      ]
+    }
+  ]
+}
